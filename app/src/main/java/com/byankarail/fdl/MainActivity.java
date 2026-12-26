@@ -49,8 +49,8 @@ public class MainActivity extends Activity {
     private static final String CURRENT_HTML = "current.html";
     private static final String BACKUP_HTML = "backup.html";
 
-    private static final int BUNDLED_BUILD = 23007124;
-    private static final String BUNDLED_VERSION = "2.30.7.124";
+    private static final int BUNDLED_BUILD = 23651000;
+    private static final String BUNDLED_VERSION = "2.31.551.0";
 
     private static final String RAW_BASE =
             "https://raw.githubusercontent.com/Byanka-Rail/fire-direction-lab/main/";
@@ -141,6 +141,9 @@ public class MainActivity extends Activity {
                 fileChooserCallback = callback;
                 try {
                     Intent intent = fileChooserParams.createIntent();
+                    // ".json" 같은 확장자는 파일 형식 이름이 아니라서 고르개가 안 열린다 — 모든 파일로 연다.
+                    String type = intent.getType();
+                    if (type == null || !type.contains("/")) intent.setType("*/*");
                     startActivityForResult(intent, FILE_CHOOSER_REQUEST);
                     return true;
                 } catch (Exception e) {
